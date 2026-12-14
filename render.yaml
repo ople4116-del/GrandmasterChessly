@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: grandmaster-chessly
+    runtime: node
+    plan: free
+    buildCommand: npm run build:render
+    startCommand: npm start

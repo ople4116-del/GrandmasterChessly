@@ -1,0 +1,195 @@
+:root {
+  --bg-app: #262421;
+  --bg-sidebar: #211f1c;
+  --bg-panel: #302e2b;
+  --bg-panel-hover: #3b3834;
+  --bg-input: #1d1b18;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f0f0f0;
+  --text-secondary: #b0ada8;
+  --text-muted: #7d7a75;
+  --emerald: #81b64c;
+  --emerald-hover: #95cb5e;
+  --emerald-dark: #4e7837;
+  --amber: #e6912c;
+  --danger: #e04f4f;
+  --info: #4b9ce2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-chess {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-input);
+}
+::-webkit-scrollbar-thumb {
+  background: #484540;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5b5751;
+}
+
+/* Layout Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 28px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: 10px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .main-content {
+    padding: 14px;
+  }
+}
+
+/* Buttons & Cards */
+.btn-emerald {
+  background: linear-gradient(180deg, #8bc34a 0%, #73a83d 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  border-bottom: 3px solid #4e7828;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.btn-emerald:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-emerald:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-emerald:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-panel-hover);
+}
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.panel-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+/* Chess Board */
+.board-wrapper {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.chess-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+.chess-square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.check-glow {
+  background: radial-gradient(circle, rgba(235, 45, 45, 0.92) 0%, rgba(210, 30, 30, 0.55) 45%, rgba(200, 0, 0, 0) 75%);
+}
+
+/* Move Classification Badges */
+.badge-brilliant { background: #1baca6; color: #fff; }
+.badge-best { background: #81b64c; color: #fff; }
+.badge-excellent { background: #96bc4b; color: #fff; }
+.badge-good { background: #95b776; color: #fff; }
+.badge-inaccuracy { background: #f7c045; color: #1d1b18; }
+.badge-mistake { background: #e6912c; color: #fff; }
+.badge-blunder { background: #ca3431; color: #fff; }
