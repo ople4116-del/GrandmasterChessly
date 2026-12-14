@@ -372,7 +372,7 @@ export function classifyMove(
   const next = moverColor === 'w' ? nextEvalCp : -nextEvalCp;
   const loss = prev - next;
 
-  if (plyIndex < 4 && Math.abs(loss) <= 25) {
+  if (plyIndex < 6 && loss <= 35) {
     return 'book';
   }
   if (isBestMove) {

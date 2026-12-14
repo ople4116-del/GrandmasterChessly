@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import {
   Accessibility,
   Bot,
+  Download,
   Gamepad2,
   Grid,
   Monitor,
   Search,
   Settings as SettingsIcon,
+  Trash2,
   User,
 } from 'lucide-react';
 import { BOARD_THEMES } from '../data/chessData';
@@ -23,7 +25,7 @@ interface ProfilePageProps {
   onReviewGame: (pgn: string) => void;
 }
 
-const AVATARS = ['😎', '👑', '♟️', '🦊', '🐯', '🦅', '🔥', '⚡'];
+const AVATARS = ['😎', '👑', '♟️', '🦊', '🐯', '🦅', '🔥', '⚡', '🧙', '🤖'];
 
 export const ProfilePage: React.FC<ProfilePageProps> = ({
   settings,
@@ -40,9 +42,9 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   const categories: Array<{ id: SettingsTab; label: string; icon: React.ReactNode }> = [
     { id: 'board', label: 'Board & Pieces', icon: <Grid size={17} /> },
     { id: 'gameplay', label: 'Gameplay', icon: <Gamepad2 size={17} /> },
-    { id: 'profile', label: 'Profile', icon: <User size={17} /> },
+    { id: 'profile', label: 'Profile & Data', icon: <User size={17} /> },
     { id: 'interface', label: 'Interface', icon: <Monitor size={17} /> },
-    { id: 'coach', label: 'Coach', icon: <Bot size={17} /> },
+    { id: 'coach', label: 'Coach & Engine', icon: <Bot size={17} /> },
     { id: 'accessibility', label: 'Accessibility', icon: <Accessibility size={17} /> },
   ];
 
@@ -96,7 +98,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(200px, 240px) 1fr',
-          minHeight: '560px',
+          minHeight: '580px',
           overflow: 'hidden',
         }}
       >
@@ -162,17 +164,16 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         </div>
 
         {/* Right Settings Content */}
-        <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {activeTab === 'board' && (
             <>
               <div>
                 <h2 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: 800 }}>Board & Pieces</h2>
                 <div style={{ fontSize: '13px', color: '#9c9892' }}>
-                  Customize the look and feel of your chess set.
+                  Choose from textured boards (Ice, Woodgrain, Carbon, Lava, Marble) and 20 unique piece sets.
                 </div>
               </div>
 
-              {/* Sub-tabs */}
               <div style={{ display: 'flex', gap: '18px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                 {(['boards', 'pieces'] as const).map((st) => (
                   <button
@@ -211,15 +212,20 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                             borderRadius: '6px',
                             overflow: 'hidden',
                             cursor: 'pointer',
-                            background: 'none',
+                            background: '#1c1a17',
+                            display: 'flex',
+                            flexDirection: 'column',
                           }}
                         >
-                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', aspectRatio: '1/1' }}>
-                            <div style={{ background: t.light }} />
-                            <div style={{ background: t.dark }} />
-                            <div style={{ background: t.dark }} />
-                            <div style={{ background: t.light }} />
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', width: '100%', aspectRatio: '1/1' }}>
+                            <div style={{ backgroundColor: t.light, backgroundImage: t.lightTexture }} />
+                            <div style={{ backgroundColor: t.dark, backgroundImage: t.darkTexture }} />
+                            <div style={{ backgroundColor: t.dark, backgroundImage: t.darkTexture }} />
+                            <div style={{ backgroundColor: t.light, backgroundImage: t.lightTexture }} />
                           </div>
+                          <span style={{ fontSize: '10px', color: '#d0cdc7', padding: '3px 4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {t.name}
+                          </span>
                         </button>
                       );
                     })}
@@ -234,7 +240,6 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                           onClick={() => onUpdateSettings({ pieceStyleId: ps.id })}
                           title={ps.name}
                           style={{
-                            position: 'relative',
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
@@ -260,7 +265,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   </div>
                 )}
 
-                {/* Live 3x3 Chess.com-style Preview */}
+                {/* Live 3x3 Preview */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <div
                     style={{
@@ -288,7 +293,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                         key={cell.sq}
                         style={{
                           position: 'relative',
-                          background: cell.light ? activeTheme.light : activeTheme.dark,
+                          backgroundColor: cell.light ? activeTheme.light : activeTheme.dark,
+                          backgroundImage: cell.light ? activeTheme.lightTexture : activeTheme.darkTexture,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -319,6 +325,22 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                     {activeTheme.name}
                   </div>
                 </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '14px' }}>Board Size ({settings.boardSizePx}px)</div>
+                  <div style={{ fontSize: '12px', color: '#9c9892' }}>Adjust default chessboard width</div>
+                </div>
+                <input
+                  type="range"
+                  min={420}
+                  max={640}
+                  step={10}
+                  value={settings.boardSizePx}
+                  onChange={(e) => onUpdateSettings({ boardSizePx: Number(e.target.value) })}
+                  style={{ accentColor: '#81b64c' }}
+                />
               </div>
 
               <ToggleRow
@@ -368,6 +390,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 onChange={(val) => onUpdateSettings({ soundEnabled: val })}
               />
               <ToggleRow
+                title="Low-Time Warning Alert"
+                desc="Play an alert chime when your clock drops below 20 seconds."
+                checked={settings.lowTimeWarning}
+                onChange={(val) => onUpdateSettings({ lowTimeWarning: val })}
+              />
+              <ToggleRow
                 title="Show Legal Moves"
                 desc="Display dots and capture rings for valid destination squares."
                 checked={settings.showLegalMoves}
@@ -396,7 +424,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
           {activeTab === 'profile' && (
             <>
-              <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>Profile</h2>
+              <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>Profile & Data</h2>
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#9c9892', marginBottom: '6px' }}>
                   AVATAR
@@ -428,7 +456,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 <input
                   value={settings.username}
                   onChange={(e) => onUpdateSettings({ username: e.target.value })}
-                  maxLength={20}
+                  maxLength={24}
                   style={{
                     width: '100%',
                     background: '#1c1a17',
@@ -459,8 +487,35 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   }}
                 />
               </div>
-              <div style={{ fontSize: '13px', color: '#9c9892' }}>
-                Games Played: <strong>{games.length}</strong> · Blitz Rating: <strong>{ratings.blitz}</strong>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
+                <button
+                  className="btn-secondary"
+                  onClick={() => {
+                    const data = JSON.stringify({ settings, ratings, games }, null, 2);
+                    const blob = new Blob([data], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'grandmaster-chessly-backup.json';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                >
+                  <Download size={15} /> Export Data Backup
+                </button>
+                <button
+                  className="btn-secondary"
+                  style={{ color: '#f07878' }}
+                  onClick={() => {
+                    if (confirm('Reset local ratings & game history?')) {
+                      localStorage.removeItem('gm_ratings_v2');
+                      localStorage.removeItem('gm_games');
+                      window.location.reload();
+                    }
+                  }}
+                >
+                  <Trash2 size={15} /> Reset Local Stats
+                </button>
               </div>
             </>
           )}
@@ -470,7 +525,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
               <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>Interface</h2>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '14px', marginBottom: '8px' }}>Piece Animation Speed</div>
-                <div style={{ display: 'flex', gap: '8px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   {(['slow', 'normal', 'fast', 'none'] as const).map((sp) => (
                     <button
                       key={sp}
@@ -483,18 +538,53 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   ))}
                 </div>
               </div>
+              <ToggleRow
+                title="Figurine Algebraic Notation"
+                desc="Show piece symbols (♘f3) instead of letters (Nf3) in move lists."
+                checked={settings.figurineNotation}
+                onChange={(val) => onUpdateSettings({ figurineNotation: val })}
+              />
+              <ToggleRow
+                title="Show Evaluation Bar by Default"
+                desc="Display the vertical Stockfish evaluation bar in Match Analysis."
+                checked={settings.showEvalByDefault}
+                onChange={(val) => onUpdateSettings({ showEvalByDefault: val })}
+              />
             </>
           )}
 
           {activeTab === 'coach' && (
             <>
-              <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>Coach Settings</h2>
+              <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>Coach & Engine</h2>
               <ToggleRow
                 title="Show Move Explanations"
-                desc="Display detailed Coach commentary during Game Review and Play Coach."
+                desc="Display detailed Coach commentary during Match Analysis and Play Coach."
                 checked={settings.coachExplanations}
                 onChange={(val) => onUpdateSettings({ coachExplanations: val })}
               />
+              <ToggleRow
+                title="Show Threat & Best-Move Arrows"
+                desc="Automatically draw the top Stockfish move arrow in analysis."
+                checked={settings.coachThreatArrows}
+                onChange={(val) => onUpdateSettings({ coachThreatArrows: val })}
+              />
+              <div style={{ paddingTop: '10px' }}>
+                <div style={{ fontWeight: 700, fontSize: '14px', marginBottom: '8px' }}>
+                  Stockfish Analysis Depth
+                </div>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  {([10, 12, 14] as const).map((d) => (
+                    <button
+                      key={d}
+                      className={settings.analysisDepth === d ? 'btn-emerald' : 'btn-secondary'}
+                      style={{ padding: '6px 14px', fontSize: '13px' }}
+                      onClick={() => onUpdateSettings({ analysisDepth: d })}
+                    >
+                      Depth {d}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </>
           )}
 
@@ -506,6 +596,18 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 desc="Increase contrast of move indicators and board borders."
                 checked={settings.highContrast}
                 onChange={(val) => onUpdateSettings({ highContrast: val })}
+              />
+              <ToggleRow
+                title="Blindfold Mode"
+                desc="Hide pieces on the board for visualization training."
+                checked={settings.blindfoldMode}
+                onChange={(val) => onUpdateSettings({ blindfoldMode: val })}
+              />
+              <ToggleRow
+                title="Reduced Motion"
+                desc="Disable board animations and transitions."
+                checked={settings.reducedMotion}
+                onChange={(val) => onUpdateSettings({ reducedMotion: val })}
               />
             </>
           )}

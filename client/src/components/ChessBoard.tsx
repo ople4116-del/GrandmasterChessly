@@ -340,7 +340,14 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
                 <div
                   key={sq}
                   className="chess-square"
-                  style={{ backgroundColor: bg }}
+                  style={{
+                    backgroundColor: bg,
+                    backgroundImage: isLastMove || isSelected || isPremoveSq
+                      ? undefined
+                      : isLight
+                      ? theme.lightTexture
+                      : theme.darkTexture,
+                  }}
                   onClick={() => handleSquareClick(sq)}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => handleDrop(e, sq)}

@@ -42,6 +42,8 @@ export interface BoardTheme {
   name: string;
   light: string;
   dark: string;
+  lightTexture?: string;
+  darkTexture?: string;
   highlightLight: string;
   highlightDark: string;
   coordLight: string;
@@ -163,17 +165,25 @@ export interface UserSettings {
   bio: string;
   boardThemeId: string;
   pieceStyleId: PieceStyleId;
+  boardSizePx: number;
   showCoordinates: boolean;
   coordPosition: 'inside' | 'outside';
   highlightLastMove: boolean;
   soundEnabled: boolean;
+  lowTimeWarning: boolean;
   autoQueen: boolean;
   showLegalMoves: boolean;
   enablePremoves: boolean;
   confirmMove: boolean;
   animationSpeed: 'slow' | 'normal' | 'fast' | 'none';
+  figurineNotation: boolean;
+  showEvalByDefault: boolean;
   coachExplanations: boolean;
+  coachThreatArrows: boolean;
+  analysisDepth: 10 | 12 | 14;
   highContrast: boolean;
+  blindfoldMode: boolean;
+  reducedMotion: boolean;
 }
 
 export interface UserRatings {

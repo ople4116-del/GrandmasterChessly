@@ -1,7 +1,7 @@
 import React from 'react';
 import { PieceColor, PieceStyleId, PieceType } from '../types/chess';
 
-export type PieceShape = 'staunton' | 'eightbit' | 'geometric' | 'gothic' | 'letters';
+export type PieceShape = 'staunton' | 'eightbit' | 'geometric' | 'gothic' | 'letters' | 'crystal' | 'shield';
 
 export interface PieceThemeMeta {
   id: PieceStyleId;
@@ -24,20 +24,20 @@ export const PIECE_THEMES: PieceThemeMeta[] = [
   { id: 'obsidian', name: 'Gothic', shape: 'gothic', wFill: '#d4d8de', bFill: '#1b1d21', wStroke: '#383d45', bStroke: '#090a0c', wDetail: '#383d45', bDetail: '#9ca3ad' },
   { id: 'newspaper', name: 'Letter Tokens', shape: 'letters', wFill: '#ffffff', bFill: '#1a1a1a', wStroke: '#141414', bStroke: '#e5e5e5', wDetail: '#141414', bDetail: '#ffffff', strokeWidth: 2.2 },
   { id: 'wood', name: 'Wood', shape: 'staunton', wFill: '#f3d8b3', bFill: '#7a4b2a', wStroke: '#4a2c16', bStroke: '#2e1a0c', wDetail: '#5c361b', bDetail: '#e8c499' },
-  { id: 'glass', name: 'Glass', shape: 'geometric', wFill: 'rgba(235, 248, 255, 0.85)', bFill: 'rgba(46, 62, 82, 0.85)', wStroke: '#5d7b96', bStroke: '#9ec0db', wDetail: '#496882', bDetail: '#d4e8f7' },
-  { id: 'metal', name: 'Metal', shape: 'gothic', wFill: '#d8dee6', bFill: '#49525e', wStroke: '#2b323b', bStroke: '#1a1f26', wDetail: '#2b323b', bDetail: '#c4cdd9', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.45))' },
+  { id: 'glass', name: 'Glass', shape: 'crystal', wFill: 'rgba(235, 248, 255, 0.85)', bFill: 'rgba(46, 62, 82, 0.85)', wStroke: '#5d7b96', bStroke: '#9ec0db', wDetail: '#496882', bDetail: '#d4e8f7' },
+  { id: 'metal', name: 'Metal', shape: 'shield', wFill: '#d8dee6', bFill: '#49525e', wStroke: '#2b323b', bStroke: '#1a1f26', wDetail: '#2b323b', bDetail: '#c4cdd9', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.45))' },
   { id: 'marble', name: 'Marble', shape: 'staunton', wFill: '#f0ece1', bFill: '#2e3b36', wStroke: '#4c5752', bStroke: '#18211d', wDetail: '#4c5752', bDetail: '#c9d4ce' },
   { id: 'bases', name: 'Bauhaus', shape: 'geometric', wFill: '#fff6d6', bFill: '#4a3525', wStroke: '#2d1f14', bStroke: '#1a110b', wDetail: '#7a5a3a', bDetail: '#e6cfa8', strokeWidth: 2.0 },
-  { id: 'neon', name: 'Neon Cyber', shape: 'geometric', wFill: '#b8f7ff', bFill: '#1d1836', wStroke: '#00d9ff', bStroke: '#ff2e93', wDetail: '#0099bb', bDetail: '#ff66b0', filter: 'drop-shadow(0 0 4px rgba(0,217,255,0.45))' },
-  { id: 'icy', name: 'Icy Crystal', shape: 'gothic', wFill: '#dff6ff', bFill: '#2d5d7b', wStroke: '#4f8db3', bStroke: '#143347', wDetail: '#3a7599', bDetail: '#bfe9ff', filter: 'drop-shadow(0 0 3px rgba(150,225,255,0.4))' },
-  { id: 'gold', name: 'Gold', shape: 'staunton', wFill: '#ffe27a', bFill: '#8c6216', wStroke: '#664509', bStroke: '#382403', wDetail: '#664509', bDetail: '#ffd966', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))' },
+  { id: 'neon', name: 'Neon Cyber', shape: 'crystal', wFill: '#b8f7ff', bFill: '#1d1836', wStroke: '#00d9ff', bStroke: '#ff2e93', wDetail: '#0099bb', bDetail: '#ff66b0', filter: 'drop-shadow(0 0 4px rgba(0,217,255,0.45))' },
+  { id: 'icy', name: 'Icy Crystal', shape: 'crystal', wFill: '#dff6ff', bFill: '#2d5d7b', wStroke: '#4f8db3', bStroke: '#143347', wDetail: '#3a7599', bDetail: '#bfe9ff', filter: 'drop-shadow(0 0 3px rgba(150,225,255,0.4))' },
+  { id: 'gold', name: 'Gold', shape: 'shield', wFill: '#ffe27a', bFill: '#8c6216', wStroke: '#664509', bStroke: '#382403', wDetail: '#664509', bDetail: '#ffd966', filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))' },
   { id: 'emerald', name: 'Emerald', shape: 'geometric', wFill: '#e1f7d5', bFill: '#225937', wStroke: '#194228', bStroke: '#0d2616', wDetail: '#194228', bDetail: '#a9e38a' },
   { id: 'coral', name: 'Coral', shape: 'staunton', wFill: '#ffe7de', bFill: '#a63f32', wStroke: '#6b231a', bStroke: '#3d110c', wDetail: '#6b231a', bDetail: '#ffc4b3' },
-  { id: 'amethyst', name: 'Amethyst', shape: 'gothic', wFill: '#f2e6ff', bFill: '#54327a', wStroke: '#381e54', bStroke: '#210f33', wDetail: '#381e54', bDetail: '#d4b3ff' },
+  { id: 'amethyst', name: 'Amethyst', shape: 'crystal', wFill: '#f2e6ff', bFill: '#54327a', wStroke: '#381e54', bStroke: '#210f33', wDetail: '#381e54', bDetail: '#d4b3ff' },
   { id: 'vintage', name: 'Vintage', shape: 'staunton', wFill: '#efe3c8', bFill: '#4d4134', wStroke: '#2b231b', bStroke: '#17120e', wDetail: '#3d3227', bDetail: '#d9ccb2' },
-  { id: 'tournament', name: 'Tournament', shape: 'staunton', wFill: '#fcfaf2', bFill: '#2e2b27', wStroke: '#1f1d1a', bStroke: '#0f0e0c', wDetail: '#1f1d1a', bDetail: '#e8e2d5', strokeWidth: 1.9 },
+  { id: 'tournament', name: 'Tournament', shape: 'shield', wFill: '#fcfaf2', bFill: '#2e2b27', wStroke: '#1f1d1a', bStroke: '#0f0e0c', wDetail: '#1f1d1a', bDetail: '#e8e2d5', strokeWidth: 1.9 },
   { id: 'shadow', name: 'Shadow', shape: 'gothic', wFill: '#e8e8e8', bFill: '#242424', wStroke: '#121212', bStroke: '#050505', wDetail: '#121212', bDetail: '#bdbdbd', filter: 'drop-shadow(2px 3px 2px rgba(0,0,0,0.6))' },
-  { id: 'royal', name: 'Royal', shape: 'gothic', wFill: '#fff3cc', bFill: '#273059', wStroke: '#7a5c12', bStroke: '#121730', wDetail: '#7a5c12', bDetail: '#f2d06b' },
+  { id: 'royal', name: 'Royal', shape: 'shield', wFill: '#fff3cc', bFill: '#273059', wStroke: '#7a5c12', bStroke: '#121730', wDetail: '#7a5c12', bDetail: '#f2d06b' },
 ];
 
 interface PieceProps {
@@ -233,7 +233,76 @@ export const ChessPieceSvg: React.FC<PieceProps> = ({
     );
   }
 
-  /* 5. CLASSIC STAUNTON GEOMETRY */
+  /* 5. CRYSTAL FACETED GEOMETRY */
+  if (theme.shape === 'crystal') {
+    return (
+      <svg viewBox="0 0 45 45" className={className} style={svgStyle} aria-hidden="true">
+        <g fill={fill} stroke={stroke} strokeWidth={sw} strokeLinejoin="round">
+          {type === 'p' && (
+            <>
+              <polygon points="22.5,8 28,14 22.5,20 17,14" />
+              <polygon points="17,21 28,21 32,37 13,37" />
+            </>
+          )}
+          {type === 'r' && (
+            <>
+              <polygon points="11,9 17,9 19,13 26,13 28,9 34,9 32,19 13,19" />
+              <polygon points="15,19 30,19 33,37 12,37" />
+            </>
+          )}
+          {type === 'n' && (
+            <>
+              <polygon points="13,37 17,22 9,17 19,7 31,12 34,25 30,37" />
+              <polygon points="19,13 23,15 18,18" fill={detailStroke} stroke="none" />
+            </>
+          )}
+          {type === 'b' && (
+            <>
+              <polygon points="22.5,6 30,16 26,24 32,37 13,37 19,24 15,16" />
+              <line x1="22.5" y1="11" x2="22.5" y2="21" stroke={detailStroke} strokeWidth="1.5" />
+            </>
+          )}
+          {type === 'q' && (
+            <>
+              <polygon points="8,14 15,23 22.5,7 30,23 37,14 32,37 13,37" />
+              <polygon points="22.5,14 26,22 22.5,30 19,22" fill={detailStroke} opacity="0.3" stroke="none" />
+            </>
+          )}
+          {type === 'k' && (
+            <>
+              <polygon points="22.5,5 25,11 22.5,14 20,11" />
+              <polygon points="11,16 22.5,13 34,16 32,37 13,37" />
+            </>
+          )}
+        </g>
+      </svg>
+    );
+  }
+
+  /* 6. SHIELD / HERALDIC GEOMETRY */
+  if (theme.shape === 'shield') {
+    return (
+      <svg viewBox="0 0 45 45" className={className} style={svgStyle} aria-hidden="true">
+        <g fill={fill} stroke={stroke} strokeWidth={sw} strokeLinejoin="round">
+          <path d="M11 10 H34 V24 C34 32 22.5 39 22.5 39 C22.5 39 11 32 11 24 Z" />
+          <text
+            x="22.5"
+            y="28"
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="900"
+            fontFamily="Georgia, serif"
+            fill={detailStroke}
+            stroke="none"
+          >
+            {type === 'k' ? '♔' : type === 'q' ? '♕' : type === 'r' ? '♖' : type === 'b' ? '♗' : type === 'n' ? '♘' : '♙'}
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  /* 7. CLASSIC STAUNTON GEOMETRY */
   switch (type) {
     case 'p':
       return (
