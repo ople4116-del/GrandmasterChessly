@@ -5,7 +5,7 @@
   "description": "Grandmaster Chessly — Full-featured chess platform with Stockfish 19 WASM, AI bots, Socket.io & WebRTC online play, puzzles, and analysis.",
   "scripts": {
     "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "build": "npm --prefix client run build && npm --prefix server run build",
+    "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install && npm --prefix server run build",
     "build:render": "npm --prefix client install && npm --prefix client run build && npm --prefix server install && npm --prefix server run build",
     "start": "npm --prefix server run start"
   },
